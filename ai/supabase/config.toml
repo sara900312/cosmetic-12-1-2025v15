@@ -2,3 +2,6 @@ project_id = "fgfbayiswayyxrjcccce"
 
 [functions.analyze-excel]
 verify_jwt = false
+
+[functions.save-products]
+verify_jwt = false

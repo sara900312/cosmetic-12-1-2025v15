@@ -50,10 +50,25 @@ const Index = () => {
         console.log(`Received ${result.products.length} products`);
         setProducts(result.products);
         
-        toast({
-          title: "تم التحليل بنجاح",
-          description: `تم استخراج ${result.products.length} منتج`,
+        // Save products to database
+        const { data: saveResult, error: saveError } = await supabase.functions.invoke("save-products", {
+          body: { products: result.products },
         });
+
+        if (saveError) {
+          console.error("Error saving products:", saveError);
+          toast({
+            title: "تم التحليل بنجاح",
+            description: `تم استخراج ${result.products.length} منتج، لكن فشل الحفظ في قاعدة البيانات`,
+            variant: "destructive",
+          });
+        } else {
+          console.log("Products saved successfully:", saveResult);
+          toast({
+            title: "تم التحليل والحفظ بنجاح",
+            description: `تم استخراج وحفظ ${result.products.length} منتج في قاعدة البيانات`,
+          });
+        }
       } else {
         throw new Error("صيغة غير صحيحة للنتائج");
       }
