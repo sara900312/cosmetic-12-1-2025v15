@@ -1,0 +1,4 @@
+project_id = "fgfbayiswayyxrjcccce"
+
+[functions.analyze-excel]
+verify_jwt = false
